@@ -21,7 +21,7 @@ The first run downloads the CLIP model from Hugging Face. After that, it can use
 ## 3. Quick test with generated sample images
 
 ```bash
-python test_clip.py --make-samples
+.venv/bin/python3 test_clip.py --make-samples
 ```
 
 Expected output will look like this:
@@ -40,13 +40,13 @@ Scores:
 Put an image in this folder, then run:
 
 ```bash
-python test_clip.py --images path/to/image.jpg --labels "a cat" "a dog" "a car"
+.venv/bin/python3 test_clip.py --images path/to/image.jpg --labels "a cat" "a dog" "a car"
 ```
 
 You can test multiple images:
 
 ```bash
-python test_clip.py \
+.venv/bin/python3 test_clip.py \
   --images image1.jpg image2.jpg \
   --labels "a person" "a laptop" "a cup of coffee"
 ```
@@ -54,7 +54,7 @@ python test_clip.py \
 ## 5. Save output to JSON
 
 ```bash
-python test_clip.py \
+.venv/bin/python3 test_clip.py \
   --images path/to/image.jpg \
   --labels "a cat" "a dog" "a car" \
   --json-output results.json
@@ -76,3 +76,38 @@ Default model:
 openai/clip-vit-base-patch32
 ```
 
+
+## 6. Generate Automatic Captions
+
+CLIP needs labels because it compares an image with text options. If you want the computer to describe an image without giving labels, use the caption script:
+
+```bash
+.venv/bin/python3 caption_image.py --images pic1.jpg
+```
+
+Example output:
+
+```text
+Image: pic1.jpg
+Caption: a man standing on a football field
+```
+
+For multiple images:
+
+```bash
+.venv/bin/python3 caption_image.py --images pic1.jpg m1.jpeg i2.jpeg
+```
+
+Save captions to JSON:
+
+```bash
+.venv/bin/python3 caption_image.py --images pic1.jpg --json-output captions.json
+```
+
+Default caption model:
+
+```text
+Salesforce/blip-image-captioning-base
+```
+
+Important: captioning models describe the image. They may say "a football player" but may not identify a specific person such as "Lionel Messi". Specific person identification is a separate face/person recognition task.
