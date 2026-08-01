@@ -1,7 +1,7 @@
 # CLIP Model Test
 
 
-This project gives you a ready-to-run CLIP test workflow. It loads a CLIP model, compares one or more images against text labels, and prints the best matching label with confidence scores.
+This project gives you a ready-to-run CLIP test workflow. It loads a CLIP model, compares one or more images against text labels, and prints the best matching label with confidence scores. it is multimodel
 
 ## 1. Create a Python environment
 
