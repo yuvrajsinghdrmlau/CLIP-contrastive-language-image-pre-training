@@ -5,7 +5,7 @@ This project gives you a ready-to-run CLIP test workflow. It loads a CLIP model,
 
 ## 1. Create a Python environment
 
-```bash
+```bash  --
 python3 -m venv .venv
 source .venv/bin/activate
 ```
